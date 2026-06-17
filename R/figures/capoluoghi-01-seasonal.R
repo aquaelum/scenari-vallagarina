@@ -88,9 +88,9 @@ for(i_var in unique(dat_bads$variable)){
                          str_c(i_comune, i_var, i_seas, sep = "_"), 
                          ext = "pdf")
       
-      dat_plot <- dat_bads[variable == i_var & comune == i_comune & season == i_seas &
-                             model == "model1"]
-      
+      # dat_plot <- dat_bads[variable == i_var & comune == i_comune & season == i_seas &
+      #                        model == "model1"]
+      dat_plot <- dat_bads[variable == i_var & comune == i_comune & season == i_seas ]
       
       
       gg1 <-
@@ -145,8 +145,10 @@ for(i_var in unique(dat_bads$variable)){
                        ext = "pdf")
     
     
-    dat_plot <- dat_bads[variable == i_var & comune == i_comune & 
-                           model == "model1"]
+    # dat_plot <- dat_bads[variable == i_var & comune == i_comune & 
+    #                        model == "model1"]
+    
+    dat_plot <- dat_bads[variable == i_var & comune == i_comune]
     
     gg1 <-
       dat_plot |>

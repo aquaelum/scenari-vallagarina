@@ -45,9 +45,12 @@ dat_ind_info[ind %in% c("EWS"), ind_unit := "m/s"]
 dat_ind_info[ind %in% c("HN"), ind_unit := "cm"]
 dat_ind_info[ind %in% c("R95pTOT", "R99pTOT"), ind_unit := "frazione"]
 dat_ind_info[ind %in% str_c(c("Humidex3", "Humidex4", "Humidex5"), "-hourly"), ind_unit := "ore"]
-
-
 dat_ind_info[, ylab := str_c(ind, " [", ind_unit, "]")]
+
+dat_ind_info_ext <- fread("data-raw/labels_indices.csv", header = F)
+setnames(dat_ind_info_ext, c("ind", "lbl_eng", "lbl_it", "lbl_long_it"))
+
+dat_ind_info <- merge(dat_ind_info, dat_ind_info_ext)
 
 
 # bads --------------------------------------------------------------
@@ -141,7 +144,8 @@ for(i_ind in indices_sub){
     # xlim(1950, 2100)+
     xlab(NULL)+
     ylab(dat_ind_info[ind == i_ind, ylab])+
-    ggtitle("Cambiamenti assoluti")
+    ggtitle(str_c(dat_ind_info[ind == i_ind, lbl_it], " (", i_ind, "), cambiamenti assoluti"),
+            dat_ind_info[ind == i_ind, lbl_long_it])
   
   
   
@@ -202,7 +206,8 @@ for(i_ind in indices_sub){
     # xlim(1950, 2100)+
     xlab(NULL)+
     ylab(dat_ind_info[ind == i_ind, ylab])+
-    ggtitle("Cambiamenti rispetto al 1981-2010")
+    ggtitle(str_c(dat_ind_info[ind == i_ind, lbl_it], " (", i_ind, "), cambiamenti rispetto al 1981-2010"),
+            dat_ind_info[ind == i_ind, lbl_long_it])
   
   
   
@@ -260,7 +265,8 @@ for(i_ind in indices_rel_sub){
     # xlim(1950, 2100)+
     xlab(NULL)+
     ylab(dat_ind_info[ind == i_ind, ylab])+
-    ggtitle("Cambiamenti rispetto al 1981-2010")
+    ggtitle(str_c(dat_ind_info[ind == i_ind, lbl_it], " (", i_ind, "), cambiamenti rispetto al 1981-2010"),
+            dat_ind_info[ind == i_ind, lbl_long_it])
   
   
   

@@ -44,6 +44,13 @@ dat_ind_info[ind %in% str_c(c("Humidex3", "Humidex4", "Humidex5"), "-hourly"), i
 
 dat_ind_info[, ylab := str_c(ind, " [", ind_unit, "]")]
 
+dat_ind_info_ext <- fread("data-raw/labels_indices.csv", header = F)
+setnames(dat_ind_info_ext, c("ind", "lbl_eng", "lbl_it", "lbl_long_it"))
+
+dat_ind_info <- merge(dat_ind_info, dat_ind_info_ext)
+
+
+
 
 dat_periods <- data.table(
   period = rep(c("1981-2010", "2041-2070", "2071-2100"), each = 30),
@@ -97,8 +104,9 @@ for(i_ind in indices_sub){
                        ext = "pdf")
     
     
-    dat_plot <- dat_bads[ind == i_ind & comune == i_comune &
-                           model == "model1"]
+    # dat_plot <- dat_bads[ind == i_ind & comune == i_comune &
+    #                        model == "model1"]
+    dat_plot <- dat_bads[ind == i_ind & comune == i_comune]
     
     gg1 <-
     dat_plot |>
@@ -113,8 +121,9 @@ for(i_ind in indices_sub){
       theme(legend.title = element_text(hjust = 0, size = rel(0.8)))+
       ylab("Probabilità")+
       xlab(dat_ind_info[ind == i_ind, ylab])+
-      ggtitle(i_comune)
-    
+      ggtitle(i_comune,
+              str_c(dat_ind_info[ind == i_ind, lbl_it], " (", i_ind, "): ", 
+                    dat_ind_info[ind == i_ind, lbl_long_it]))
     
     ggsave(fn_out,
            gg1,

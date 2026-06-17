@@ -56,11 +56,23 @@ write_sf(sf4, "data/vallagarina-buff1km.gpkg")
 
 source("R/functions/dms_to_decimal.R")
 tbl_cl <- read_csv("data-raw/coord-capluoghi.csv")
-df_lonlat <- dms_to_decimal(tbl_cl$coord)
+
+# v1
+# df_lonlat <- dms_to_decimal(tbl_cl$coord)
+# tbl_cl2 <- tbl_cl |> 
+#   bind_cols(df_lonlat) |> 
+#   select(comune, elev, lon = longitude, lat = latitude)
+# sf_cl <- st_as_sf(tbl_cl2, coords = c("lon", "lat"), crs = 4326)
+
+# v2
+l1 <- tbl_cl$coord2 |> 
+  str_split(", ") |> 
+  purrr::map(parse_number)
+mat_cor <- do.call(rbind, l1)
 
 tbl_cl2 <- tbl_cl |> 
-  bind_cols(df_lonlat) |> 
-  select(comune, elev, lon = longitude, lat = latitude)
+  mutate(lat = mat_cor[, 1], lon = mat_cor[, 2]) |> 
+  select(comune, elev, lon, lat)
 
 sf_cl <- st_as_sf(tbl_cl2, coords = c("lon", "lat"), crs = 4326)
 
