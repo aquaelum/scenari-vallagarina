@@ -49,7 +49,8 @@ setnames(dat_ind_info_ext, c("ind", "lbl_eng", "lbl_it", "lbl_long_it"))
 
 dat_ind_info <- merge(dat_ind_info, dat_ind_info_ext)
 
-
+dat_ind_info[ind %in% c("R95p", "R99p", "R95pTOT", "R99pTOT"),
+             lbl_long_it := str_replace(lbl_long_it, ", ", ",\n")]
 
 
 dat_periods <- data.table(
@@ -84,11 +85,18 @@ indices_rel <- c("coolDD", "heatDD", indices_pr, indices_other)
 indices_sub <- indices_all[indices_all %in% dat_bads$ind]
 indices_rel_sub <- indices_rel[indices_rel %in% dat_bads$ind]
 
+# weird values 
+dat_bads <- dat_bads[!(institute_rcm == "MOHC-HadREM3-GA7-05" & year == 2100)]
+
 # plot abs --------------------------------------------------------------------
 
 # for testing
-# i_ind <- "FD"
+# i_ind <- "R95p"
 # i_comune <- "Ala"
+
+# i_ind <- "TR"
+# i_comune <- "Ronzo-Chienis"
+# i_comune <- "Brentonico"
 
 for(i_ind in indices_sub){
   
@@ -108,22 +116,28 @@ for(i_ind in indices_sub){
     #                        model == "model1"]
     dat_plot <- dat_bads[ind == i_ind & comune == i_comune]
     
+
     gg1 <-
     dat_plot |>
       ggplot(aes(value, fill = period, colour = period))+
-      # geom_density_ridges(aes(y = model), alpha = 0.3)+
       geom_density(alpha = 0.4)+
-      # xlim(-10, 10)+
-      # geom_freqpoly()+
       facet_wrap(~experiment, scales = "free_y")+
       scale_fill_manual("Periodo", values = cols, aesthetics = c("fill", "colour"))+
       theme_bw()+
       theme(legend.title = element_text(hjust = 0, size = rel(0.8)))+
-      ylab("Probabilità")+
+      ylab("Densità")+
       xlab(dat_ind_info[ind == i_ind, ylab])+
       ggtitle(i_comune,
               str_c(dat_ind_info[ind == i_ind, lbl_it], " (", i_ind, "): ", 
                     dat_ind_info[ind == i_ind, lbl_long_it]))
+    
+    if(i_ind == "TR"){
+      maxd <- dat_plot[, max(density(value)$y), .(period, experiment)][, max(V1)] 
+      ymax <- min(maxd, 0.2)   # cap at 0.2 only if it exceeds 0.2
+      
+      gg1 <- gg1 + 
+        scale_y_continuous(limits = c(0, ymax), oob = scales::oob_squish)
+    }
     
     ggsave(fn_out,
            gg1,

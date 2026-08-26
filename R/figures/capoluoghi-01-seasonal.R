@@ -69,6 +69,10 @@ dat_bads[, season_it := fct_recode(season,
 #                            ens_mean = mean(value_anom_movavg)),
 #                          .(season, season_it, variable, year, experiment)]
 
+
+# weird values 
+dat_bads <- dat_bads[!(institute_rcm == "MOHC-HadREM3-GA7-05" & year == 2100)]
+
 # plot --------------------------------------------------------------------
 
 # for testing
@@ -104,7 +108,7 @@ for(i_var in unique(dat_bads$variable)){
         scale_fill_manual("Periodo", values = cols, aesthetics = c("fill", "colour"))+
         theme_bw()+
         theme(legend.title = element_text(hjust = 0, size = rel(0.8)))+
-        ylab("Probabilità")+
+        ylab("Densità")+
         ggtitle(i_comune,
                 str_c(lbl_var[[i_var]], ", ", lbl_season[[i_seas]]))
       
