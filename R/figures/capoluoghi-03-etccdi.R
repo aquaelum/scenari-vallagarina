@@ -123,12 +123,12 @@ for(i_ind in indices_sub){
       geom_density(alpha = 0.4)+
       facet_wrap(~experiment, scales = "free_y")+
       scale_fill_manual("Periodo", values = cols, aesthetics = c("fill", "colour"))+
-      theme_bw()+
+      theme_bw(16)+
       theme(legend.title = element_text(hjust = 0, size = rel(0.8)))+
       ylab("Densità")+
       xlab(dat_ind_info[ind == i_ind, ylab])+
       ggtitle(i_comune,
-              str_c(dat_ind_info[ind == i_ind, lbl_it], " (", i_ind, "): ", 
+              str_c(dat_ind_info[ind == i_ind, lbl_it], " (", i_ind, "):\n", 
                     dat_ind_info[ind == i_ind, lbl_long_it]))
     
     if(i_ind == "TR"){
@@ -141,11 +141,11 @@ for(i_ind in indices_sub){
     
     ggsave(fn_out,
            gg1,
-           width = 12, height = 4,
+           width = 12, height = 4.5,
            create.dir = TRUE)
     ggsave(fn_out_pdf,
            gg1,
-           width = 12, height = 4,
+           width = 12, height = 4.5,
            create.dir = TRUE)
     
   }

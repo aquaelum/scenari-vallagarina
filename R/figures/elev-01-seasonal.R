@@ -126,7 +126,7 @@ for(i_var in unique(dat_bads_ens$variable)){
       # facet_grid(.  ~ season_it)+
       facet_grid(elev_fct~experiment)+
       # facet_wrap(~experiment)+
-      theme_bw()+
+      theme_bw(16)+
       theme(legend.title = element_text(hjust = 0, size = rel(0.8)))+
       # xlim(1950, 2100)+
       xlab(NULL)+

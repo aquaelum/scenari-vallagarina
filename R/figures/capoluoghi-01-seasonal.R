@@ -106,7 +106,7 @@ for(i_var in unique(dat_bads$variable)){
         # geom_freqpoly()+
         facet_wrap(~experiment)+
         scale_fill_manual("Periodo", values = cols, aesthetics = c("fill", "colour"))+
-        theme_bw()+
+        theme_bw(16)+
         theme(legend.title = element_text(hjust = 0, size = rel(0.8)))+
         ylab("Densità")+
         ggtitle(i_comune,
@@ -164,7 +164,7 @@ for(i_var in unique(dat_bads$variable)){
       # facet_wrap(~experiment)+
       facet_grid(experiment ~ season_it, scales = "free")+
       scale_fill_manual("Periodo", values = cols, aesthetics = c("fill", "colour"))+
-      theme_bw()+
+      theme_bw(16)+
       theme(legend.title = element_text(hjust = 0, size = rel(0.8)))+
       ylab("Probabilità")+
       ggtitle(i_comune,

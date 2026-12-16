@@ -53,6 +53,9 @@ setnames(dat_ind_info_ext, c("ind", "lbl_eng", "lbl_it", "lbl_long_it"))
 
 dat_ind_info <- merge(dat_ind_info, dat_ind_info_ext)
 
+# multilines for long labels (increased fontsize)
+dat_ind_info[str_detect(lbl_long_it, ", calcolato"), 
+             lbl_long_it := str_replace(lbl_long_it, ", calcolato", ",\ncalcolato")]
 
 # bads --------------------------------------------------------------
 
@@ -130,23 +133,23 @@ for(i_ind in indices_sub){
     geom_line()+    
     
     facet_wrap( ~ experiment)+
-    theme_bw()+
+    theme_bw(16)+
     theme(legend.title = element_text(hjust = 0, size = rel(0.8)))+
     # xlim(1950, 2100)+
     xlab(NULL)+
     ylab(dat_ind_info[ind == i_ind, ylab])+
-    ggtitle(str_c(dat_ind_info[ind == i_ind, lbl_it], " (", i_ind, "), cambiamenti assoluti"),
+    ggtitle(str_c(dat_ind_info[ind == i_ind, lbl_it], " (", i_ind, "),\ncambiamenti assoluti"),
             dat_ind_info[ind == i_ind, lbl_long_it])
   
   
   
   ggsave(fn_out,
          gg1,
-         width = 12, height = 4,
+         width = 12, height = 5,
          create.dir = TRUE)
   ggsave(fn_out_pdf,
          gg1,
-         width = 12, height = 4,
+         width = 12, height = 5,
          create.dir = TRUE)
   
   
@@ -186,23 +189,23 @@ for(i_ind in indices_sub){
     geom_line()+    
     
     facet_wrap( ~ experiment)+
-    theme_bw()+
+    theme_bw(16)+
     theme(legend.title = element_text(hjust = 0, size = rel(0.8)))+
     # xlim(1950, 2100)+
     xlab(NULL)+
     ylab(dat_ind_info[ind == i_ind, ylab])+
-    ggtitle(str_c(dat_ind_info[ind == i_ind, lbl_it], " (", i_ind, "), cambiamenti rispetto al 1981-2010"),
+    ggtitle(str_c(dat_ind_info[ind == i_ind, lbl_it], " (", i_ind, "),\ncambiamenti rispetto al 1981-2010"),
             dat_ind_info[ind == i_ind, lbl_long_it])
   
   
   
   ggsave(fn_out,
          gg1,
-         width = 12, height = 4,
+         width = 12, height = 5,
          create.dir = TRUE)
   ggsave(fn_out_pdf,
          gg1,
-         width = 12, height = 4,
+         width = 12, height = 5,
          create.dir = TRUE)
   
   
@@ -242,23 +245,23 @@ for(i_ind in indices_rel_sub){
 
     scale_y_continuous(labels = scales::label_percent())+
     facet_wrap( ~ experiment)+
-    theme_bw()+
+    theme_bw(16)+
     theme(legend.title = element_text(hjust = 0, size = rel(0.8)))+
     # xlim(1950, 2100)+
     xlab(NULL)+
     ylab(dat_ind_info[ind == i_ind, ylab])+
-    ggtitle(str_c(dat_ind_info[ind == i_ind, lbl_it], " (", i_ind, "), cambiamenti rispetto al 1981-2010"),
+    ggtitle(str_c(dat_ind_info[ind == i_ind, lbl_it], " (", i_ind, "),\ncambiamenti rispetto al 1981-2010"),
             dat_ind_info[ind == i_ind, lbl_long_it])
   
   
   
   ggsave(fn_out,
          gg1,
-         width = 12, height = 4,
+         width = 12, height = 5,
          create.dir = TRUE)
   ggsave(fn_out_pdf,
          gg1,
-         width = 12, height = 4,
+         width = 12, height = 5,
          create.dir = TRUE)
   
   
